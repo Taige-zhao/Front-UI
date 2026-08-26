@@ -27,7 +27,7 @@ const SERVICES = [
 export function UseCasesSection() {
   return (
     <ScrollReveal variant="straight">
-      <section className="bg-white px-[18px] pt-20 pb-24 text-[#0f033c] md:px-0 md:pt-32 md:pb-32">
+      <section className="bg-[#f4f2ee] px-[18px] pt-20 pb-24 text-simu-ink md:px-0 md:pt-32 md:pb-32">
         <div className="content-row !m-0">
           <div className="col-offset-2 col-20">
             <div className="max-w-[720px]">
@@ -37,7 +37,7 @@ export function UseCasesSection() {
               <h1 className="max-w-[660px] text-[38px] leading-[1.05] tracking-[-1.4px] md:text-[64px] md:tracking-[-2.2px]">
                 Survey intelligence for better market decisions.
               </h1>
-              <p className="mt-7 max-w-[590px] text-[17px] leading-7 text-[#625d73] md:text-[19px]">
+              <p className="mt-7 max-w-[590px] text-[17px] leading-7 text-[#6b6a66] md:text-[19px]">
                 From direct human feedback to AI-powered research and market
                 simulation, Scalera AI helps you understand your audience with
                 confidence.
@@ -48,13 +48,13 @@ export function UseCasesSection() {
               {SERVICES.map((service) => (
                 <article
                   key={service.number}
-                  className="group relative flex min-h-[310px] flex-col border border-[#dedbe5] bg-[#f7f6f8] p-7 transition-colors duration-300 hover:bg-simu-blue md:min-h-[390px] md:p-9"
+                  className="group relative flex min-h-[310px] flex-col border border-[#ddd8cf] bg-[#ebe7e0] p-7 transition-colors duration-300 hover:bg-simu-blue md:min-h-[390px] md:p-9"
                 >
-                  <span className="text-[11px] tracking-[1px] text-simu-blue transition-colors duration-300 group-hover:text-white">
+                  <span className="text-[11px] tracking-[1px] text-simu-blue transition-colors duration-300 group-hover:text-simu-ink">
                     {service.number}
                   </span>
-                  <div className="mt-auto border-t border-[#c9c4d2] pt-6 transition-colors duration-300 group-hover:border-white/40">
-                    <h2 className="max-w-[280px] text-[25px] leading-[1.08] tracking-[-0.8px] transition-colors duration-300 group-hover:text-white md:text-[30px]">
+                  <div className="mt-auto border-t border-[#c9c3b8] pt-6 transition-colors duration-300 group-hover:border-simu-ink/30">
+                    <h2 className="max-w-[280px] text-[25px] leading-[1.08] tracking-[-0.8px] transition-colors duration-300 group-hover:text-simu-ink md:text-[30px]">
                       {service.href ? (
                         <a
                           href={service.href}
@@ -68,7 +68,7 @@ export function UseCasesSection() {
                         service.title
                       )}
                     </h2>
-                    <p className="mt-5 text-[15px] leading-6 text-[#625d73] transition-colors duration-300 group-hover:text-white/80">
+                    <p className="mt-5 text-[15px] leading-6 text-[#6b6a66] transition-colors duration-300 group-hover:text-simu-ink/75">
                       {service.description}
                     </p>
                   </div>

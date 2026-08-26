@@ -48,21 +48,21 @@ export function ContactSection() {
               Contact us
             </h1>
 
-            <p className="mb-[17px] text-[17px] text-[#9f9ab1]">
+            <p className="mb-[17px] text-[17px] text-[#a8a59e]">
               Hello and welcome to Scalera AI. We put better tools in the hands of
               people.
             </p>
-            <p className="my-[17px] text-[17px] text-[#9f9ab1]">
+            <p className="my-[17px] text-[17px] text-[#a8a59e]">
               Imagine if you could make a decision, understand its consequences
               and re-engineer it with zero risk.
             </p>
-            <p className="mt-[17px] text-[17px] text-[#9f9ab1]">
+            <p className="mt-[17px] text-[17px] text-[#a8a59e]">
               Speak to us today to find out how we can make this a reality for
               your organization.
             </p>
 
-            <div className="small-type mt-[60px] text-[12px] leading-[18px] tracking-[-0.27px] text-[#b7b3c4] md:mt-[110px]">
-              <h5 className="relative mb-[16.7px] inline-block w-1/2 border-b border-dotted border-white/40 text-[10px] tracking-[1px] text-[#b7b3c4] uppercase">
+            <div className="small-type mt-[60px] text-[12px] leading-[18px] tracking-[-0.27px] text-[#b8b4ab] md:mt-[110px]">
+              <h5 className="relative mb-[16.7px] inline-block w-1/2 border-b border-dotted border-white/40 text-[10px] tracking-[1px] text-[#b8b4ab] uppercase">
                 Email us
               </h5>
               <p className="mt-3 mb-0">

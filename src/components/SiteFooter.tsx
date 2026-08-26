@@ -15,10 +15,7 @@ const LEGAL: FooterLink[] = [
 
 export function SiteFooter({ lockLinks = false }: { lockLinks?: boolean }) {
   return (
-    <footer
-      className="mt-[60px] bg-simu-footer bg-repeat pt-px text-white"
-      style={{ backgroundImage: "url(/images/footer-bg.png)" }}
-    >
+    <footer className="mt-[60px] bg-simu-footer pt-px text-white">
       <div className="content-row cta-row !mt-20 !mb-0 block">
         <div className="col-offset-2 col-20">
           <div className="section-header">Let&apos;s Chat</div>
@@ -35,6 +32,17 @@ export function SiteFooter({ lockLinks = false }: { lockLinks?: boolean }) {
 
       <div className="content-row !mb-8 !mt-10">
         <div className="col-offset-2 col-20 text-[12px] text-white/80">
+          <div className="mb-4 flex items-baseline gap-3">
+            <div className="section-header !mb-0">Follow us</div>
+            <a
+              href="https://www.linkedin.com/company/scalera-ai/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[12px] text-white/80 hover:text-white"
+            >
+              LinkedIn
+            </a>
+          </div>
           <span>ⓒ 2026 Scalera AI Ltd. </span>
           <nav className="mt-2 inline md:mt-0">
             <ul className="footer-menu m-0 inline list-none p-0">

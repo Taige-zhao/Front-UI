@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 const NAV: NavItem[] = [
   { label: "Use Cases", href: "/use-cases" },
+  { label: "Research", href: "/research" },
   { label: "Talk to us", href: "/contact" },
 ];
 
@@ -32,11 +33,11 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
   }, [mobileOpen]);
 
   return (
-    <header className="relative z-10 bg-gradient-to-t from-transparent to-[rgba(15,3,60,0.6)] px-0 pt-10 pb-[30px]">
+    <header className="relative z-10 bg-gradient-to-t from-transparent to-[rgba(18,20,26,0.72)] px-0 pt-10 pb-[30px]">
       <div
         className={cn(
-          "pointer-events-none absolute inset-0 bg-simu-blue transition-opacity duration-500",
-          scrolled ? "opacity-80" : "opacity-0",
+          "pointer-events-none absolute inset-0 bg-simu-surface transition-opacity duration-500",
+          scrolled ? "opacity-90" : "opacity-0",
         )}
         aria-hidden
       />
@@ -81,12 +82,20 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
                   {isInternal ? (
                     <Link
                       href={item.href}
-                      className="relative z-[2] mx-[5px] inline-block py-0.5 text-[11px] tracking-[1px] text-white uppercase"
+                      className={cn(
+                        "relative z-[2] mx-[5px] inline-block py-0.5 text-[11px] tracking-[1px] uppercase",
+                        isCta ? "text-simu-ink" : "text-white",
+                      )}
                     >
                       {item.label}
                     </Link>
                   ) : (
-                    <DeadLink className="relative z-[2] mx-[5px] inline-block py-0.5 text-[11px] tracking-[1px] text-white uppercase">
+                    <DeadLink
+                      className={cn(
+                        "relative z-[2] mx-[5px] inline-block py-0.5 text-[11px] tracking-[1px] uppercase",
+                        isCta ? "text-simu-ink" : "text-white",
+                      )}
+                    >
                       {item.label}
                     </DeadLink>
                   )}
@@ -121,14 +130,14 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
       </div>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-simu-blue md:hidden">
+        <div className="fixed inset-0 z-50 flex flex-col bg-simu-bg md:hidden">
           <div className="flex items-center justify-between px-5 pt-10">
             <span className="text-[14px] tracking-[0.5px] text-white">
               Scalera AI
             </span>
             <button
               type="button"
-              className="simu-button !border !border-white !bg-transparent"
+              className="simu-button !border !border-white !bg-transparent !text-white"
               onClick={() => setMobileOpen(false)}
             >
               <span className="inline-flex items-center gap-2">

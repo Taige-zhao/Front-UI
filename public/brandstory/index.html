@@ -4,11 +4,21 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui" />
+	<meta name="color-scheme" content="dark">
 	<title>Introduction - Scalera AI</title>
 	<link rel="stylesheet" type="text/css" href="assets/fonts/Optimo-PxGrotesk/PxGroteskRegular-Regular.css">
 	<link rel="stylesheet" type="text/css" href="assets/css/main.css">
+	<style>
+		/* Instant paint before main.css / JS — kills white flash */
+		html, body { background: #12141a !important; }
+	</style>
 </head>
-<body style="background:#0f033c !important;">
+<body style="background:#12141a !important;">
+	<div id="intro-loader" class="intro-loader" aria-busy="true" aria-label="Loading">
+		<div class="intro-loader__ring"></div>
+		<div class="intro-loader__core"></div>
+	</div>
+
 	<div class="container" style=""></div>
 
 	<div class="copy-container" style="display: none" >
@@ -48,13 +58,33 @@
 					<div class="end-button-holder"><a href="/" class="button" target="_parent">Back to site</a></div>
 			</div>
 
-			<a href="/" class=" close button" target="_parent">close</a>
+			<a href="/" class="close button" target="_parent" id="intro-close">close</a>
 
 			<div class="scroll-indicator"><div class="inner"></div></div>
 
 	</div>
 
 	<script type="text/javascript">window.isDevelopment=false</script>
+	<script type="text/javascript">
+		(function () {
+			function goHome(e) {
+				if (e) e.preventDefault();
+				try {
+					(window.top || window.parent || window).location.href = "/";
+				} catch (err) {
+					window.location.href = "/";
+				}
+			}
+			document.addEventListener("DOMContentLoaded", function () {
+				var closeBtn = document.getElementById("intro-close");
+				if (closeBtn) closeBtn.addEventListener("click", goHome);
+				var backBtns = document.querySelectorAll('.end-button-holder a.button');
+				backBtns.forEach(function (btn) {
+					btn.addEventListener("click", goHome);
+				});
+			});
+		})();
+	</script>
 	<script type="text/javascript" src="assets/js/app.js"></script>
 </body>
 </html>

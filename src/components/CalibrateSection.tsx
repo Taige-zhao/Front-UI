@@ -24,7 +24,7 @@ export function CalibrateSection() {
               alt="Six-step model calibration diagram"
               width={521}
               height={522}
-              className="h-auto w-full max-w-[539px]"
+              className="media-diagram h-auto w-full max-w-[539px]"
             />
           </div>
         </div>

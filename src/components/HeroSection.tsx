@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { HeroNetworkVisual } from "@/components/HeroNetworkVisual";
 import { ScrollReveal } from "@/hooks/use-scroll-reveal";
 import { cn } from "@/lib/utils";
 
@@ -48,31 +49,13 @@ export function HeroSection() {
           ref={parallaxRef}
           className="parallax-container absolute inset-0 z-[-1] will-change-transform"
         >
-          <div
-            className="absolute inset-0 hidden bg-cover bg-center md:block"
-            style={{ backgroundImage: "url(/images/hero/background.jpg)" }}
-          />
-          <div
-            className="absolute inset-0 bg-cover bg-center md:hidden"
-            style={{
-              backgroundImage: "url(/images/hero/background-mobile.jpg)",
-            }}
-          />
+          <div className="absolute inset-0 bg-simu-bg" />
 
-          <div className="video-container absolute inset-0 hidden overflow-hidden bg-simu-bg md:block">
-            <div className="absolute top-1/2 left-[calc(29.167%-18px)] w-[calc(100%-(29.167%-18px))] -translate-y-1/2">
-              <div className="relative aspect-video w-full">
-                <video
-                  className="absolute inset-0 h-full w-full object-contain"
-                  src="/videos/hero-datavis.mp4"
-                  muted
-                  autoPlay
-                  loop
-                  playsInline
-                />
-              </div>
-            </div>
+          {/* Full-bleed brand network visual */}
+          <div className="absolute inset-0 overflow-hidden">
+            <HeroNetworkVisual />
           </div>
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-simu-bg via-simu-bg/50 to-simu-bg/10" />
 
           {/* Dimensional logo animation (theme Seq07) */}
           <div className="pointer-events-none absolute top-[18%] left-[8%] z-[2] hidden h-[70px] w-[70px] md:block">
@@ -86,7 +69,7 @@ export function HeroSection() {
         </div>
 
         <div
-          className="video-info absolute top-1/2 right-[30px] z-[99]"
+          className="video-info absolute top-1/2 right-[30px] z-[99] hidden md:block"
           onMouseEnter={() => setInfoOpen(true)}
           onMouseLeave={() => setInfoOpen(false)}
         >
@@ -100,8 +83,9 @@ export function HeroSection() {
             )}
           >
             <div className="absolute inset-0 -z-10 rounded bg-simu-blue" />
-            <p className="text-[12px] leading-relaxed text-white">
-              A visualization based on real stock market data from Nasdaq
+            <p className="text-[12px] leading-relaxed text-simu-ink">
+              An abstract visualization of connected systems and decision
+              pathways
             </p>
           </div>
         </div>
