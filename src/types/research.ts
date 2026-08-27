@@ -14,6 +14,8 @@ export type ChatMessage = {
   time: string;
 };
 
+export type SampleTierId = "small" | "medium" | "large";
+
 export type PersonaRole = {
   id: string;
   title: string;
@@ -27,8 +29,13 @@ export type ResearchGoal = {
   approved: boolean;
 };
 
+export type QuestionChoiceType = "single" | "multiple";
+
 export type ScriptQuestion = {
   id: string;
   category: string;
   text: string;
+  /** Open-ended when null. Set when the user adds answer options. */
+  choiceType: QuestionChoiceType | null;
+  options: string[];
 };

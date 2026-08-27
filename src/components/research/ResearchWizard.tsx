@@ -3,12 +3,17 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { InterviewScriptPanel } from "@/components/research/InterviewScriptPanel";
+import { ResearchReportPanel } from "@/components/research/ResearchReportPanel";
+import { SamplePlanPanel } from "@/components/research/SamplePlanPanel";
 import {
+  applySamplePlan,
   buildInterviewScript,
   buildPersonas,
   buildResearchGoal,
+  clampSampleSize,
   CONTEXT_QUESTIONS,
   formatTime,
+  getSampleTier,
   RESEARCH_STEPS,
 } from "@/lib/research-flow";
 import type {
@@ -16,6 +21,7 @@ import type {
   PersonaRole,
   ResearchGoal,
   ResearchStep,
+  SampleTierId,
   ScriptQuestion,
 } from "@/types/research";
 import { cn } from "@/lib/utils";
@@ -48,13 +54,18 @@ export function ResearchWizard() {
   const [busy, setBusy] = useState(false);
   const [goal, setGoal] = useState<ResearchGoal | null>(null);
   const [personas, setPersonas] = useState<PersonaRole[]>([]);
+  const [sampleTier, setSampleTier] = useState<SampleTierId>("small");
+  const [sampleSize, setSampleSize] = useState(getSampleTier("small").defaultSize);
   const [script, setScript] = useState<ScriptQuestion[]>([]);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   const questionIndex = answers.length - 1;
   const contextComplete = Boolean(goal);
   const personasComplete = script.length > 0;
-  const selectedCount = personas.filter((p) => p.selected && p.count > 0).length;
+  const selectedCount = personas.reduce(
+    (sum, p) => sum + (p.selected ? p.count : 0),
+    0,
+  );
   const showContextUi = step === "context" || step === "personas";
   const stepIndex = RESEARCH_STEPS.findIndex((s) => s.id === step);
 
@@ -63,7 +74,7 @@ export function ResearchWizard() {
     if (i < 0 || i > maxReachedIndex) return;
     if (next === "personas" && !goal?.approved) return;
     if (next === "script" && script.length === 0) return;
-    if (next === "report") return;
+    if (next === "report" && i > maxReachedIndex) return;
     if (next === step) return;
     setStep(next);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -128,8 +139,27 @@ export function ResearchWizard() {
   const approveGoal = () => {
     if (!goal) return;
     setGoal({ ...goal, approved: true });
-    setPersonas((prev) => (prev.length > 0 ? prev : buildPersonas(answers)));
+    setPersonas((prev) => {
+      if (prev.length > 0) return prev;
+      const spec = getSampleTier("small");
+      setSampleTier("small");
+      setSampleSize(spec.defaultSize);
+      return applySamplePlan(buildPersonas(answers), "small", spec.defaultSize);
+    });
     advanceTo("personas");
+  };
+
+  const changeTier = (tier: SampleTierId) => {
+    const nextSize = clampSampleSize(tier, sampleSize);
+    setSampleTier(tier);
+    setSampleSize(nextSize);
+    setPersonas((prev) => applySamplePlan(prev, tier, nextSize));
+  };
+
+  const changeSize = (size: number) => {
+    const nextSize = clampSampleSize(sampleTier, size);
+    setSampleSize(nextSize);
+    setPersonas((prev) => applySamplePlan(prev, sampleTier, nextSize));
   };
 
   const goToScript = () => {
@@ -139,34 +169,10 @@ export function ResearchWizard() {
     advanceTo("script");
   };
 
-  const togglePersona = (id: string) => {
-    setPersonas((prev) =>
-      prev.map((p) =>
-        p.id === id
-          ? {
-              ...p,
-              selected: !p.selected,
-              count: !p.selected ? Math.max(p.count, 1) : 0,
-            }
-          : p,
-      ),
-    );
-  };
-
-  const setCount = (id: string, delta: number) => {
-    setPersonas((prev) =>
-      prev.map((p) => {
-        if (p.id !== id) return p;
-        const count = Math.max(0, p.count + delta);
-        return { ...p, count, selected: count > 0 };
-      }),
-    );
-  };
-
   return (
     <div className="research-app flex min-h-screen flex-col bg-[#f7f7f5] text-[#1a1a1a]">
       <header className="sticky top-0 z-20 border-b border-black/5 bg-[#f7f7f5]/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 md:px-6">
+        <div className="mx-auto flex h-14 w-full max-w-[1440px] items-center justify-between px-4 md:px-6">
           <nav className="flex flex-1 items-center justify-center gap-1 overflow-x-auto md:gap-2">
             {RESEARCH_STEPS.map((s, i) => {
               const done =
@@ -176,7 +182,6 @@ export function ResearchWizard() {
               const active = s.id === step;
               const clickable =
                 i <= maxReachedIndex &&
-                s.id !== "report" &&
                 !(s.id === "personas" && !goal?.approved) &&
                 !(s.id === "script" && script.length === 0);
               return (
@@ -228,7 +233,11 @@ export function ResearchWizard() {
       <main
         className={cn(
           "relative mx-auto flex w-full flex-1 flex-col px-4 pb-36 pt-8 md:px-6",
-          step === "script" ? "max-w-3xl" : "max-w-3xl",
+          step === "report"
+            ? "max-w-[1440px]"
+            : step === "script"
+              ? "max-w-3xl"
+              : "max-w-3xl",
         )}
       >
         {showContextUi && (
@@ -289,66 +298,13 @@ export function ResearchWizard() {
             )}
 
             {step === "personas" && goal?.approved && personas.length > 0 && (
-              <section className="mt-2">
-                <div className="mb-3 flex items-center gap-2 text-[12px] font-semibold tracking-[0.08em] text-black/55 uppercase">
-                  <UsersIcon />
-                  Suggested roles for your study
-                </div>
-                <div className="flex flex-col gap-2">
-                  {personas.map((p) => (
-                    <div
-                      key={p.id}
-                      className={cn(
-                        "flex items-start gap-3 rounded-xl border px-3 py-3 transition",
-                        p.selected
-                          ? "border-[#e8b84a]/60 bg-[#fff8e8]"
-                          : "border-black/8 bg-white",
-                      )}
-                    >
-                      <button
-                        type="button"
-                        aria-label={`Toggle ${p.title}`}
-                        onClick={() => togglePersona(p.id)}
-                        className={cn(
-                          "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border text-[11px]",
-                          p.selected
-                            ? "border-[#e8b84a] bg-[#e8b84a] text-black"
-                            : "border-black/20 bg-white text-transparent",
-                        )}
-                      >
-                        ✓
-                      </button>
-                      <div className="min-w-0 flex-1">
-                        <h3 className="text-[13px] font-semibold tracking-wide uppercase">
-                          {p.title}
-                        </h3>
-                        <p className="mt-1 text-[13px] leading-snug text-black/60">
-                          {p.description}
-                        </p>
-                      </div>
-                      <div className="flex shrink-0 items-center gap-1 rounded-lg border border-black/10 bg-white px-1 py-0.5">
-                        <button
-                          type="button"
-                          className="h-7 w-7 rounded text-[16px] text-black/50 hover:bg-black/5"
-                          onClick={() => setCount(p.id, -1)}
-                        >
-                          −
-                        </button>
-                        <span className="w-5 text-center text-[13px] font-medium">
-                          {p.count}
-                        </span>
-                        <button
-                          type="button"
-                          className="h-7 w-7 rounded text-[16px] text-black/50 hover:bg-black/5"
-                          onClick={() => setCount(p.id, 1)}
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
+              <SamplePlanPanel
+                personas={personas}
+                tier={sampleTier}
+                size={sampleSize}
+                onTierChange={changeTier}
+                onSizeChange={changeSize}
+              />
             )}
 
             <div ref={bottomRef} />
@@ -360,19 +316,40 @@ export function ResearchWizard() {
         )}
 
         {step === "interviews" && (
-          <div className="rounded-2xl border border-black/8 bg-white p-8 text-center shadow-sm">
-            <h1 className="text-[24px] font-semibold">Interviews (demo)</h1>
+          <div className="mx-auto w-full max-w-2xl rounded-2xl border border-black/8 bg-white p-8 text-center shadow-sm">
+            <h1 className="text-[24px] font-semibold">Interviews</h1>
             <p className="mt-2 text-[14px] text-black/50">
-              Interview runs will be connected in the next iteration.
+              Interview runs will be connected in the next iteration. You can
+              continue to the report with the current sample plan.
             </p>
-            <button
-              type="button"
-              className="mt-4 text-[13px] text-[#b8860b] underline"
-              onClick={() => goToStep("script")}
-            >
-              Back to Script
-            </button>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                className="rounded-xl bg-[#e8b84a] px-5 py-2.5 text-[14px] font-semibold text-[#1a1a1a] transition hover:brightness-95"
+                onClick={() => advanceTo("report")}
+              >
+                View report →
+              </button>
+              <button
+                type="button"
+                className="text-[13px] text-[#b8860b] underline"
+                onClick={() => goToStep("script")}
+              >
+                Back to Script
+              </button>
+            </div>
           </div>
+        )}
+
+        {step === "report" && (
+          <ResearchReportPanel
+            goal={goal?.summary ?? ""}
+            personas={personas}
+            questions={script}
+            sampleSize={sampleSize}
+            sampleTier={sampleTier}
+            onBack={() => goToStep("interviews")}
+          />
         )}
       </main>
 
@@ -411,9 +388,11 @@ export function ResearchWizard() {
         <div className="pointer-events-none fixed inset-x-0 bottom-6 z-30 flex justify-center px-4">
           <div className="pointer-events-auto flex w-full max-w-xl items-center justify-between gap-4 rounded-2xl border border-black/8 bg-white px-5 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
             <div>
-              <p className="text-[14px] font-semibold">Profiles selected</p>
+              <p className="text-[14px] font-semibold">
+                {selectedCount} interviews planned
+              </p>
               <p className="text-[13px] text-black/50">
-                Your audience profiles are ready — continue to the next step
+                {getSampleTier(sampleTier).label} plan — continue to the next step
               </p>
             </div>
             <button
@@ -447,6 +426,26 @@ export function ResearchWizard() {
         </div>
       )}
 
+      {step === "interviews" && (
+        <div className="pointer-events-none fixed inset-x-0 bottom-6 z-30 flex justify-center px-4">
+          <div className="pointer-events-auto flex w-full max-w-xl items-center justify-between gap-4 rounded-2xl border border-black/8 bg-white px-5 py-3 shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
+            <div>
+              <p className="text-[14px] font-semibold">Ready for report</p>
+              <p className="text-[13px] text-black/50">
+                Continue to see a summary of this study
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => advanceTo("report")}
+              className="shrink-0 rounded-xl bg-[#e8b84a] px-5 py-2.5 text-[14px] font-semibold text-[#1a1a1a] transition hover:brightness-95"
+            >
+              View report →
+            </button>
+          </div>
+        </div>
+      )}
+
       <button
         type="button"
         aria-label="Help"
@@ -463,20 +462,6 @@ function ExitIcon() {
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
         d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function UsersIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
         stroke="currentColor"
         strokeWidth="1.8"
         strokeLinecap="round"

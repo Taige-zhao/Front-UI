@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import type { ScriptQuestion } from "@/types/research";
+import type { QuestionChoiceType, ScriptQuestion } from "@/types/research";
 import { SCRIPT_CATEGORIES } from "@/lib/research-flow";
 import { cn } from "@/lib/utils";
 
@@ -10,16 +10,18 @@ type Props = {
   onChange: (next: ScriptQuestion[]) => void;
 };
 
+const OPTION_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
 export function InterviewScriptPanel({ questions, onChange }: Props) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  const updateText = (id: string, text: string) => {
-    onChange(questions.map((q) => (q.id === id ? { ...q, text } : q)));
+  const patch = (id: string, next: Partial<ScriptQuestion>) => {
+    onChange(questions.map((q) => (q.id === id ? { ...q, ...next } : q)));
   };
 
-  const remove = (id: string) => {
+  const removeQuestion = (id: string) => {
     onChange(questions.filter((q) => q.id !== id));
     if (editingId === id) setEditingId(null);
   };
@@ -46,12 +48,47 @@ export function InterviewScriptPanel({ questions, onChange }: Props) {
       id,
       category,
       text: "New interview question — click edit to customize.",
+      choiceType: null,
+      options: [],
     };
     const copy = [...questions];
     copy.splice(index + 1, 0, next);
     onChange(copy);
     setEditingId(id);
     setDraft(next.text);
+  };
+
+  const beginOptions = (id: string) => {
+    const q = questions.find((item) => item.id === id);
+    patch(id, {
+      choiceType: "single",
+      options: q && q.options.length > 0 ? q.options : ["", ""],
+    });
+  };
+
+  const setOption = (id: string, index: number, text: string) => {
+    const q = questions.find((item) => item.id === id);
+    if (!q) return;
+    const options = [...q.options];
+    options[index] = text;
+    patch(id, { options });
+  };
+
+  const addOption = (id: string) => {
+    const q = questions.find((item) => item.id === id);
+    if (!q) return;
+    patch(id, { options: [...q.options, ""] });
+  };
+
+  const removeOption = (id: string, index: number) => {
+    const q = questions.find((item) => item.id === id);
+    if (!q) return;
+    const options = q.options.filter((_, i) => i !== index);
+    if (options.length === 0) {
+      patch(id, { options: [], choiceType: null });
+      return;
+    }
+    patch(id, { options });
   };
 
   return (
@@ -64,6 +101,7 @@ export function InterviewScriptPanel({ questions, onChange }: Props) {
         {questions.map((q, index) => {
           const isEditing = editingId === q.id;
           const showAdd = hoveredId === q.id;
+          const hasChoices = q.choiceType !== null;
 
           return (
             <div
@@ -75,9 +113,18 @@ export function InterviewScriptPanel({ questions, onChange }: Props) {
               <article className="rounded-2xl border border-black/8 bg-white px-4 py-4 shadow-sm md:px-5">
                 <div className="flex items-start gap-3">
                   <div className="min-w-0 flex-1">
-                    <span className="inline-block rounded-md bg-[#efefef] px-2 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-[#555] uppercase">
-                      {q.category}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-block rounded-md bg-[#efefef] px-2 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-[#555] uppercase">
+                        {q.category}
+                      </span>
+                      {q.choiceType && (
+                        <span className="inline-block rounded-md bg-[#f4ead0] px-2 py-0.5 text-[10px] font-semibold tracking-[0.04em] text-[#7a5c18] uppercase">
+                          {q.choiceType === "single"
+                            ? "Single choice"
+                            : "Multiple choice"}
+                        </span>
+                      )}
+                    </div>
 
                     {isEditing ? (
                       <div className="mt-3 space-y-2">
@@ -92,7 +139,7 @@ export function InterviewScriptPanel({ questions, onChange }: Props) {
                             type="button"
                             className="rounded-lg bg-[#e8b84a] px-3 py-1.5 text-[13px] font-medium"
                             onClick={() => {
-                              updateText(q.id, draft.trim() || q.text);
+                              patch(q.id, { text: draft.trim() || q.text });
                               setEditingId(null);
                             }}
                           >
@@ -112,6 +159,72 @@ export function InterviewScriptPanel({ questions, onChange }: Props) {
                         {q.text}
                       </p>
                     )}
+
+                    {hasChoices ? (
+                      <div className="mt-3 space-y-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <TypeToggle
+                            value={q.choiceType}
+                            onChange={(choiceType) =>
+                              patch(q.id, { choiceType })
+                            }
+                          />
+                          <button
+                            type="button"
+                            className="text-[12px] text-black/40 hover:text-black/70"
+                            onClick={() =>
+                              patch(q.id, { choiceType: null, options: [] })
+                            }
+                          >
+                            Remove options
+                          </button>
+                        </div>
+                        <ul className="space-y-1.5">
+                          {q.options.map((opt, i) => (
+                            <li
+                              key={`${q.id}-opt-${i}`}
+                              className="flex items-center gap-2"
+                            >
+                              <ChoiceMark
+                                type={q.choiceType ?? "single"}
+                                letter={OPTION_LETTERS[i] ?? String(i + 1)}
+                              />
+                              <input
+                                value={opt}
+                                onChange={(e) =>
+                                  setOption(q.id, i, e.target.value)
+                                }
+                                placeholder={`Option ${OPTION_LETTERS[i] ?? i + 1}`}
+                                className="h-9 min-w-0 flex-1 rounded-lg border border-black/10 bg-[#f7f7f5] px-3 text-[14px] outline-none focus:border-[#e8b84a]"
+                              />
+                              <button
+                                type="button"
+                                aria-label="Remove option"
+                                onClick={() => removeOption(q.id, i)}
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-black/30 hover:bg-black/5 hover:text-black/70"
+                              >
+                                <CloseIcon />
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                        <button
+                          type="button"
+                          onClick={() => addOption(q.id)}
+                          className="text-[13px] font-medium text-[#8a7010] hover:underline"
+                        >
+                          + Add option
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => beginOptions(q.id)}
+                        className="mt-3 text-[13px] font-medium text-[#8a7010] hover:underline"
+                      >
+                        + Add options
+                      </button>
+                    )}
                   </div>
 
                   {!isEditing && (
@@ -129,11 +242,11 @@ export function InterviewScriptPanel({ questions, onChange }: Props) {
                           setDraft(q.text);
                         }}
                       >
-                        <EditIcon />
+                        <PencilIcon />
                       </IconButton>
                       <IconButton
                         label="Delete question"
-                        onClick={() => remove(q.id)}
+                        onClick={() => removeQuestion(q.id)}
                       >
                         <TrashIcon />
                       </IconButton>
@@ -163,6 +276,54 @@ export function InterviewScriptPanel({ questions, onChange }: Props) {
         })}
       </div>
     </div>
+  );
+}
+
+function TypeToggle({
+  value,
+  onChange,
+}: {
+  value: QuestionChoiceType | null;
+  onChange: (next: QuestionChoiceType) => void;
+}) {
+  return (
+    <div className="inline-flex rounded-lg border border-black/10 bg-[#f7f7f5] p-0.5 text-[12px]">
+      {(["single", "multiple"] as const).map((type) => (
+        <button
+          key={type}
+          type="button"
+          onClick={() => onChange(type)}
+          className={cn(
+            "rounded-md px-2.5 py-1 font-medium",
+            value === type
+              ? "bg-white text-[#1a1a1a] shadow-sm"
+              : "text-black/45 hover:text-black/70",
+          )}
+        >
+          {type === "single" ? "Single choice" : "Multiple choice"}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ChoiceMark({
+  type,
+  letter,
+}: {
+  type: QuestionChoiceType;
+  letter: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex h-5 w-5 shrink-0 items-center justify-center border border-black/25 text-[9px] font-semibold text-black/45",
+        type === "multiple" ? "rounded-[4px]" : "rounded-full",
+      )}
+      aria-hidden
+    >
+      {letter}
+    </span>
   );
 }
 
@@ -201,7 +362,7 @@ function LightbulbIcon() {
   );
 }
 
-function EditIcon() {
+function PencilIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
@@ -224,6 +385,19 @@ function TrashIcon() {
         strokeWidth="1.7"
         strokeLinecap="round"
         strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg width="12" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M6 6l12 12M18 6L6 18"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
       />
     </svg>
   );
