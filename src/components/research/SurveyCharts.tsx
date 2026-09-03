@@ -63,11 +63,11 @@ export function PieChart({
   });
 
   return (
-    <div className="flex items-center gap-4">
-      <svg viewBox="0 0 180 180" className="h-36 w-36 shrink-0">
+    <div className="flex w-full max-w-sm flex-col items-center gap-3">
+      <svg viewBox="0 0 180 180" className="h-32 w-32">
         {paths}
       </svg>
-      <ul className="min-w-0 max-w-[260px] space-y-1.5 text-[12px]">
+      <ul className="w-full space-y-1 text-[12px]">
         {slices.map((slice, i) => (
           <li key={slice.label} className="flex items-start gap-1.5">
             <span
@@ -76,7 +76,7 @@ export function PieChart({
             />
             <span className="min-w-0 flex-1 leading-snug">{slice.label}</span>
             <span className="shrink-0 tabular-nums text-black/55">
-              {(slice.share * 100).toFixed(0)}%
+              {slice.count.toLocaleString()} · {(slice.share * 100).toFixed(0)}%
             </span>
           </li>
         ))}
@@ -128,7 +128,7 @@ export function ChartCard({
   children: ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-black/8 bg-white px-4 py-4">
+    <div className="h-fit rounded-2xl border border-black/8 bg-white px-4 py-4">
       <h3 className="text-[14px] font-semibold leading-snug">{title}</h3>
       {subtitle ? (
         <p className="mt-0.5 text-[12px] text-black/45">{subtitle}</p>

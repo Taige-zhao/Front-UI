@@ -18,12 +18,12 @@ export function UnderstandSection() {
             </div>
           </div>
           <div className="col-offset-1 col-8-5">
-            <h3 className="mb-6 text-[28px] text-white">Understand impact</h3>
-            <p className="mb-5 text-[16px] leading-[1.6] text-white">
+            <h3 className="mb-6 text-[32px] text-white">Understand impact</h3>
+            <p className="mb-5 text-[18px] leading-[1.6] text-white">
               Realistic simulators provide decision makers with insights into the
               possible real-world impact of a decision
             </p>
-            <p className="text-[16px] leading-[1.6] text-white">
+            <p className="text-[18px] leading-[1.6] text-white">
               Optimize existing strategies and design new ones to improve the
               quality and speed of decisions while navigating complex problems.
             </p>

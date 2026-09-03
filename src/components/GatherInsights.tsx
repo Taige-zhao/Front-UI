@@ -27,8 +27,8 @@ export function GatherInsights() {
 
           <div className="col-offset-1 col-8-5">
             <div className="large-type">
-              <h3 className="mb-6 text-[28px] text-white">Gather insights</h3>
-              <p className="mb-8 text-[16px] leading-[1.6] text-white">
+              <h3 className="mb-6 text-[32px] text-white">Gather insights</h3>
+              <p className="mb-8 text-[18px] leading-[1.6] text-white">
                 Build massively scalable, distributed, virtual environments and
                 deploy effortlessly in custom dashboards, empowering management
                 across the organization to run analyses in real-time.
@@ -39,9 +39,9 @@ export function GatherInsights() {
               <div className="list-item">
                 <div className="number-pill">01</div>
                 <div className="my-5">
-                  <h4 className="m-0 text-[16px] text-white">Customizable</h4>
+                  <h4 className="m-0 text-[18px] text-white">Customizable</h4>
                 </div>
-                <p className="text-[14px] leading-[1.6] text-white/90">
+                <p className="text-[16px] leading-[1.6] text-white/90">
                   Dashboards can be automatically built and are easily
                   customized.
                 </p>
@@ -49,9 +49,9 @@ export function GatherInsights() {
               <div className="list-item">
                 <div className="number-pill">02</div>
                 <div className="my-5">
-                  <h4 className="m-0 text-[16px] text-white">Interactive</h4>
+                  <h4 className="m-0 text-[18px] text-white">Interactive</h4>
                 </div>
-                <p className="text-[14px] leading-[1.6] text-white/90">
+                <p className="text-[16px] leading-[1.6] text-white/90">
                   Put the power of advanced simulations directly in the
                   decision-maker’s hands.
                 </p>

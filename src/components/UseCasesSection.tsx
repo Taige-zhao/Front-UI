@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const SERVICES = [
@@ -17,8 +18,8 @@ const SERVICES = [
   },
   {
     number: "03",
-    title: "Agent-Based Market Research Surveys",
-    href: "https://agentsociety-sandbox.onrender.com/",
+    title: "Research Survey",
+    href: "/research",
     description:
       "Test market scenarios before you launch. Our agent-based simulations model different customer perspectives, helping you investigate likely demand, preferences, and market reactions.",
   },
@@ -56,14 +57,12 @@ export function UseCasesSection() {
                   <div className="mt-auto border-t border-[#c9c3b8] pt-6 transition-colors duration-300 group-hover:border-simu-ink/30">
                     <h2 className="max-w-[280px] text-[25px] leading-[1.08] tracking-[-0.8px] transition-colors duration-300 group-hover:text-simu-ink md:text-[30px]">
                       {service.href ? (
-                        <a
+                        <Link
                           href={service.href}
-                          target="_blank"
-                          rel="noreferrer"
                           className="relative z-10 underline decoration-1 underline-offset-4"
                         >
                           {service.title}
-                        </a>
+                        </Link>
                       ) : (
                         service.title
                       )}

@@ -38,9 +38,9 @@ export function FeatureColumns() {
             >
               <div className="number-pill">{item.number}</div>
               <div className="my-5">
-                <h4 className="m-0 text-[16px] text-white">{item.title}</h4>
+                <h4 className="m-0 text-[18px] text-white">{item.title}</h4>
               </div>
-              <p className="text-[14px] leading-[1.6] text-white/90">
+              <p className="text-[16px] leading-[1.6] text-white/90">
                 {item.description}
               </p>
             </div>

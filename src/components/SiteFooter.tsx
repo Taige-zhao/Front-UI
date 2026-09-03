@@ -19,7 +19,7 @@ export function SiteFooter({ lockLinks = false }: { lockLinks?: boolean }) {
       <div className="content-row cta-row !mt-20 !mb-0 block">
         <div className="col-offset-2 col-20">
           <div className="section-header">Let&apos;s Chat</div>
-          <div className="my-[17px] mb-[25px] max-w-[calc(58.333%-18px)] text-[16px] leading-[1.6]">
+          <div className="my-[17px] mb-[25px] max-w-[calc(58.333%-18px)] text-[18px] leading-[1.6]">
             Discover how Scalera AI can help your organization harness the power of
             advanced simulation.
           </div>
@@ -31,14 +31,14 @@ export function SiteFooter({ lockLinks = false }: { lockLinks?: boolean }) {
       </div>
 
       <div className="content-row !mb-8 !mt-10">
-        <div className="col-offset-2 col-20 text-[12px] text-white/80">
+        <div className="col-offset-2 col-20 text-[14px] text-white/80">
           <div className="mb-4 flex items-baseline gap-3">
             <div className="section-header !mb-0">Follow us</div>
             <a
               href="https://www.linkedin.com/company/scalera-ai/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[12px] text-white/80 hover:text-white"
+              className="text-[14px] text-white/80 hover:text-white"
             >
               LinkedIn
             </a>
@@ -55,12 +55,12 @@ export function SiteFooter({ lockLinks = false }: { lockLinks?: boolean }) {
                     {goInternal ? (
                       <Link
                         href={link.href}
-                        className="text-[12px] text-white/80 hover:text-white"
+                        className="text-[14px] text-white/80 hover:text-white"
                       >
                         {link.label}
                       </Link>
                     ) : (
-                      <DeadLink className="text-[12px] text-white/80 hover:text-white">
+                      <DeadLink className="text-[14px] text-white/80 hover:text-white">
                         {link.label}
                       </DeadLink>
                     )}

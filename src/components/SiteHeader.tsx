@@ -8,8 +8,14 @@ import type { NavItem } from "@/types/simudyne";
 import { cn } from "@/lib/utils";
 
 const NAV: NavItem[] = [
-  { label: "Use Cases", href: "/use-cases" },
-  { label: "Research", href: "/research" },
+  {
+    label: "Research Survey",
+    href: "https://agentsociety-sandbox.onrender.com/demo/survey",
+  },
+  {
+    label: "Marketing Report",
+    href: "https://agentsociety-sandbox.onrender.com/demo",
+  },
   { label: "Talk to us", href: "/contact" },
 ];
 
@@ -42,10 +48,10 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
         aria-hidden
       />
 
-      <div className="content-row relative z-[4] !m-0 h-[22px] items-center justify-between">
+      <div className="content-row relative z-[4] !mx-auto !my-0 flex h-[22px] items-center justify-between">
         {lockLinks ? (
           <DeadLink
-            className="col-offset-2 relative z-[4] flex h-[21px] items-center text-[14px] tracking-[0.5px] text-white"
+            className="col-offset-2 relative z-[4] flex h-[21px] items-center text-[16px] tracking-[0.5px] text-white"
             aria-label="Scalera AI"
           >
             Scalera AI
@@ -53,7 +59,7 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
         ) : (
           <Link
             href="/"
-            className="col-offset-2 relative z-[4] flex h-[21px] items-center text-[14px] tracking-[0.5px] text-white"
+            className="col-offset-2 relative z-[4] flex h-[21px] items-center text-[16px] tracking-[0.5px] text-white"
             aria-label="Scalera AI"
           >
             Scalera AI
@@ -65,6 +71,11 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
             {NAV.map((item) => {
               const isCta = item.label === "Talk to us";
               const isInternal = !lockLinks && item.href.startsWith("/");
+              const isExternal = !lockLinks && !item.href.startsWith("/");
+              const linkClassName = cn(
+                "relative z-[2] mx-[5px] inline-block py-0.5 text-[13px] tracking-[1px] uppercase",
+                isCta ? "text-simu-ink" : "text-white",
+              );
               return (
                 <li
                   key={item.label}
@@ -80,22 +91,15 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
                     />
                   )}
                   {isInternal ? (
-                    <Link
-                      href={item.href}
-                      className={cn(
-                        "relative z-[2] mx-[5px] inline-block py-0.5 text-[11px] tracking-[1px] uppercase",
-                        isCta ? "text-simu-ink" : "text-white",
-                      )}
-                    >
+                    <Link href={item.href} className={linkClassName}>
                       {item.label}
                     </Link>
+                  ) : isExternal ? (
+                    <a href={item.href} className={linkClassName}>
+                      {item.label}
+                    </a>
                   ) : (
-                    <DeadLink
-                      className={cn(
-                        "relative z-[2] mx-[5px] inline-block py-0.5 text-[11px] tracking-[1px] uppercase",
-                        isCta ? "text-simu-ink" : "text-white",
-                      )}
-                    >
+                    <DeadLink className={linkClassName}>
                       {item.label}
                     </DeadLink>
                   )}
@@ -103,7 +107,7 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
                     <ul className="invisible absolute top-full left-0 z-20 min-w-[160px] list-none bg-simu-bg/95 p-3 opacity-0 transition-opacity duration-300 group-hover:visible group-hover:opacity-100">
                       {item.children.map((child) => (
                         <li key={child.label} className="py-1">
-                          <DeadLink className="text-[11px] tracking-[1px] text-white uppercase opacity-80 hover:opacity-100">
+                          <DeadLink className="text-[13px] tracking-[1px] text-white uppercase opacity-80 hover:opacity-100">
                             {child.label}
                           </DeadLink>
                         </li>
@@ -118,7 +122,7 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
 
         <button
           type="button"
-          className="relative z-[4] mr-[18px] text-[11px] tracking-[1px] text-white uppercase md:hidden"
+          className="relative z-[4] mr-[18px] text-[13px] tracking-[1px] text-white uppercase md:hidden"
           onClick={() => setMobileOpen(true)}
           aria-label="Open menu"
         >
@@ -132,7 +136,7 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex flex-col bg-simu-bg md:hidden">
           <div className="flex items-center justify-between px-5 pt-10">
-            <span className="text-[14px] tracking-[0.5px] text-white">
+            <span className="text-[16px] tracking-[0.5px] text-white">
               Scalera AI
             </span>
             <button
@@ -149,20 +153,31 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
           <ul className="mt-16 flex list-none flex-col gap-4 px-8">
             {NAV.map((item) => {
               const isInternal = !lockLinks && item.href.startsWith("/");
+              const isExternal = !lockLinks && !item.href.startsWith("/");
+              const mobileLinkClassName =
+                "text-[16px] tracking-[1px] text-white uppercase";
               return (
                 <li key={item.label}>
                   <div className="flex items-center justify-between">
                     {isInternal ? (
                       <Link
                         href={item.href}
-                        className="text-[14px] tracking-[1px] text-white uppercase"
+                        className={mobileLinkClassName}
                         onClick={() => setMobileOpen(false)}
                       >
                         {item.label}
                       </Link>
+                    ) : isExternal ? (
+                      <a
+                        href={item.href}
+                        className={mobileLinkClassName}
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {item.label}
+                      </a>
                     ) : (
                       <DeadLink
-                        className="text-[14px] tracking-[1px] text-white uppercase"
+                        className={mobileLinkClassName}
                         onClick={() => setMobileOpen(false)}
                       >
                         {item.label}
@@ -188,7 +203,7 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
                       {item.children.map((child) => (
                         <li key={child.label}>
                           <DeadLink
-                            className="text-[12px] tracking-[1px] text-white/80 uppercase"
+                            className="text-[14px] tracking-[1px] text-white/80 uppercase"
                             onClick={() => setMobileOpen(false)}
                           >
                             {child.label}

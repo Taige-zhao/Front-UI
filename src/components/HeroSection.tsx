@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { HeroNetworkVisual } from "@/components/HeroNetworkVisual";
 import { ScrollReveal } from "@/hooks/use-scroll-reveal";
@@ -44,7 +43,7 @@ export function HeroSection() {
 
   return (
     <ScrollReveal variant="straight">
-      <section className="page-header relative flex h-[calc(100vh-92px)] min-h-[560px] max-h-[780px] items-center overflow-hidden md:h-[690px]">
+      <section className="page-header relative h-[calc(100vh-92px)] min-h-[560px] max-h-[780px] overflow-hidden md:h-[690px]">
         <div
           ref={parallaxRef}
           className="parallax-container absolute inset-0 z-[-1] will-change-transform"
@@ -73,7 +72,7 @@ export function HeroSection() {
           onMouseEnter={() => setInfoOpen(true)}
           onMouseLeave={() => setInfoOpen(false)}
         >
-          <div className="info-icon flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white text-[11px] leading-[15px]">
+          <div className="info-icon flex h-5 w-5 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white text-[13px] leading-[17px]">
             i
           </div>
           <div
@@ -83,31 +82,51 @@ export function HeroSection() {
             )}
           >
             <div className="absolute inset-0 -z-10 rounded bg-simu-blue" />
-            <p className="text-[12px] leading-relaxed text-simu-ink">
+            <p className="text-[14px] leading-relaxed text-simu-ink">
               An abstract visualization of connected systems and decision
               pathways
             </p>
           </div>
         </div>
 
-        <div className="content-row relative z-[3] !m-0 h-full items-center">
-          <div className="col-offset-2 col-14 flex flex-col justify-center py-10">
+        <div className="content-row relative z-[3] !mx-auto !my-0 flex h-full items-center">
+          <div className="col-offset-2 col-12 flex flex-col justify-center py-10">
             <div className="section-header !mb-0 flex flex-col items-start !opacity-100">
-              <span className="text-[11px] tracking-[1px] text-white uppercase opacity-75">
+              <span className="text-[13px] tracking-[1px] text-white uppercase opacity-75">
                 Reality
               </span>
               <span className="spacer-line" />
-              <span className="text-[11px] tracking-[1px] text-white uppercase opacity-75">
+              <span className="text-[13px] tracking-[1px] text-white uppercase opacity-75">
                 Re-engineered
               </span>
             </div>
-            <h1 className="mt-12 mb-12 max-w-[803px] text-[40px] leading-[1.05] tracking-[-1.2px] text-white md:mt-[48px] md:mb-[48px] md:text-[72px] md:leading-[72px] md:tracking-[-2px]">
-              Welcome to the Age of Simulation
+
+            <h1 className="mt-10 max-w-[780px] text-[44px] leading-[1.06] tracking-[-1.4px] text-white md:mt-14 md:text-[72px] md:leading-[1.02] md:tracking-[-2px]">
+              Win the market
+              <br />
+              before you enter it.
             </h1>
-            <div>
-              <Link href="/introduction" className="simu-button mr-6">
+
+            <p className="mt-7 max-w-[720px] text-[17px] leading-[1.65] text-white/55 md:mt-8 md:text-[20px] md:leading-[1.6]">
+              Not a report — a sandbox. Scalera AI runs large-scale agent
+              simulations of society: thousands of AI agents with their own
+              stakes, memories and strategies, playing out your market before
+              you commit a dollar to it.
+            </p>
+
+            <div className="mt-10 md:mt-12">
+              <a
+                href="https://agentsociety-sandbox.onrender.com/app"
+                className="group inline-flex items-center gap-4 border border-[#c4a35a] bg-[#c4a35a] px-8 py-3.5 text-[13px] tracking-[0.18em] text-[#12141a] uppercase transition-colors duration-200 hover:bg-transparent hover:text-[#c4a35a]"
+              >
                 Enter
-              </Link>
+                <span
+                  aria-hidden
+                  className="translate-x-0 transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
             </div>
           </div>
         </div>

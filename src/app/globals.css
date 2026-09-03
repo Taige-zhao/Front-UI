@@ -178,10 +178,10 @@
 
 .section-header {
   opacity: 0.75;
-  font-size: 11px;
+  font-size: 13px;
   color: #fff;
   letter-spacing: 1px;
-  line-height: 18px;
+  line-height: 20px;
   text-transform: uppercase;
   margin-bottom: 1em;
 }
@@ -194,8 +194,8 @@
   padding: 12px 24px;
   border-radius: 4px;
   color: #12141a;
-  font-size: 11px;
-  line-height: 12px;
+  font-size: 13px;
+  line-height: 14px;
   letter-spacing: 0.92px;
   text-transform: uppercase;
   text-align: center;
@@ -213,9 +213,9 @@
   padding: 0 20px 1px 2px;
   display: inline-block;
   margin: 20px 0 0;
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 1px;
-  line-height: 18px;
+  line-height: 20px;
 }
 
 /* Image presentation: warm grade + graphite vignette (layout unchanged) */

@@ -172,7 +172,7 @@ export function ResearchReportPanel({
         />
       </div>
 
-      <div className="mb-4 grid gap-3 lg:grid-cols-2">
+      <div className="mb-4 grid items-start gap-3 lg:grid-cols-2">
         <ChartCard title="Questions by category">
           <PieChart slices={categorySlices} />
         </ChartCard>
@@ -205,7 +205,7 @@ export function ResearchReportPanel({
         <h2 className="mb-3 text-[20px] font-semibold tracking-tight">
           Question results
         </h2>
-        <div className="grid gap-3 lg:grid-cols-2">
+        <div className="grid items-start gap-3 lg:grid-cols-2">
           {dashboard.questions.map((q, index) => {
             const typeLabel =
               q.type === "open"
