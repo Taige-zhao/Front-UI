@@ -116,7 +116,7 @@ export function HeroSection() {
 
             <div className="mt-10 md:mt-12">
               <a
-                href="https://agentsociety-sandbox.onrender.com/app"
+                href="https://agentsociety-sandbox.onrender.com/"
                 className="group inline-flex items-center gap-4 border border-[#c4a35a] bg-[#c4a35a] px-8 py-3.5 text-[13px] tracking-[0.18em] text-[#12141a] uppercase transition-colors duration-200 hover:bg-transparent hover:text-[#c4a35a]"
               >
                 Enter
