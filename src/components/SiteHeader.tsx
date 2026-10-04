@@ -16,7 +16,10 @@ const NAV: NavItem[] = [
     label: "Marketing Report",
     href: "https://agentsociety-sandbox.onrender.com/demo",
   },
-  { label: "Talk to us", href: "/contact" },
+  {
+    label: "Log In",
+    href: "https://agentsociety-sandbox.onrender.com/",
+  },
 ];
 
 export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
@@ -69,7 +72,7 @@ export function SiteHeader({ lockLinks = false }: { lockLinks?: boolean }) {
         <nav className="desktop-menu relative -left-[18px] hidden md:block" aria-label="Primary">
           <ul className="flex list-none items-start gap-0 p-0 pl-10">
             {NAV.map((item) => {
-              const isCta = item.label === "Talk to us";
+              const isCta = item.label === "Log In";
               const isInternal = !lockLinks && item.href.startsWith("/");
               const isExternal = !lockLinks && !item.href.startsWith("/");
               const linkClassName = cn(
